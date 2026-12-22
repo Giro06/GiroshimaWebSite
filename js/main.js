@@ -97,9 +97,11 @@
             ${videoId ? `<a href="https://www.youtube.com/watch?v=${escapeHtml(videoId)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Watch trailer</a>` : ''}
         `;
 
-        if (featured.image) {
+        // heroImage: optional dark backdrop when the cover art is too bright for the title
+        const poster = featured.heroImage || featured.image;
+        if (poster) {
             const img = document.createElement('img');
-            img.src = featured.image;
+            img.src = poster;
             img.alt = '';
             img.className = 'hero-poster';
             media.appendChild(img);
